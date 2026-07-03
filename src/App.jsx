@@ -10,63 +10,6 @@ const categoryOptions = {
   expense: ['Rent', 'Groceries', 'Transport', 'Bills', 'Health', 'Entertainment', 'Shopping', 'Travel', 'Other'],
 };
 
-const demoTransactions = [
-  {
-    id: 'tx-1',
-    type: 'income',
-    category: 'Salary',
-    amount: 4200,
-    note: 'Monthly payroll from Acme Studio',
-    date: '2026-07-01',
-    createdAt: '2026-07-01T09:10:00.000Z',
-  },
-  {
-    id: 'tx-2',
-    type: 'expense',
-    category: 'Rent',
-    amount: 1250,
-    note: 'Apartment rent and maintenance',
-    date: '2026-07-02',
-    createdAt: '2026-07-02T08:40:00.000Z',
-  },
-  {
-    id: 'tx-3',
-    type: 'expense',
-    category: 'Groceries',
-    amount: 165,
-    note: 'Weekly household essentials',
-    date: '2026-07-03',
-    createdAt: '2026-07-03T12:15:00.000Z',
-  },
-  {
-    id: 'tx-4',
-    type: 'income',
-    category: 'Freelance',
-    amount: 680,
-    note: 'Brand copywriting project',
-    date: '2026-07-04',
-    createdAt: '2026-07-04T16:30:00.000Z',
-  },
-  {
-    id: 'tx-5',
-    type: 'expense',
-    category: 'Transport',
-    amount: 78,
-    note: 'Commute and weekend ride-share',
-    date: '2026-07-05',
-    createdAt: '2026-07-05T18:05:00.000Z',
-  },
-  {
-    id: 'tx-6',
-    type: 'expense',
-    category: 'Entertainment',
-    amount: 92,
-    note: 'Streaming subscriptions and cinema',
-    date: '2026-07-06',
-    createdAt: '2026-07-06T20:20:00.000Z',
-  },
-];
-
 const initialFormState = {
   type: 'expense',
   category: categoryOptions.expense[0],
@@ -96,24 +39,24 @@ function safeParse(value, fallback) {
 
 function loadTransactions() {
   if (typeof window === 'undefined') {
-    return demoTransactions;
+    return [];
   }
 
   const stored = window.localStorage.getItem(STORAGE_KEYS.transactions);
   const parsed = stored ? safeParse(stored, null) : null;
 
-  return Array.isArray(parsed) && parsed.length > 0 ? parsed : demoTransactions;
+  return Array.isArray(parsed) ? parsed : [];
 }
 
 function loadBudget() {
   if (typeof window === 'undefined') {
-    return 120000;
+    return 0;
   }
 
   const stored = window.localStorage.getItem(STORAGE_KEYS.budget);
-  const parsed = stored ? Number(stored) : 120000;
+  const parsed = stored ? Number(stored) : 0;
 
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : 120000;
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
 }
 
 function clamp(value, min, max) {
