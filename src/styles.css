@@ -38,10 +38,7 @@ body {
   margin: 0;
   font-family: 'Manrope', system-ui, sans-serif;
   color: var(--text);
-  background:
-    radial-gradient(circle at top left, rgba(20, 117, 107, 0.11), transparent 34%),
-    radial-gradient(circle at right 20%, rgba(198, 122, 20, 0.1), transparent 32%),
-    linear-gradient(180deg, #fbfcfe 0%, var(--bg) 100%);
+  background: linear-gradient(180deg, #fbfcfe 0%, var(--bg) 100%);
   min-height: 100vh;
 }
 
@@ -78,44 +75,30 @@ select:focus {
 }
 
 .app-shell {
-  width: min(1300px, calc(100% - 32px));
+  width: min(1200px, calc(100% - 28px));
   margin: 0 auto;
-  padding: 32px 0 48px;
+  padding: 28px 0 40px;
 }
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 0.9fr);
+  grid-template-columns: 1fr;
   gap: 24px;
   align-items: stretch;
   margin-bottom: 24px;
 }
 
 .hero__copy,
-.hero__rings,
 .panel,
 .stat-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(20px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
 }
 
 .hero__copy {
   border-radius: var(--radius-xl);
-  padding: 28px;
-  overflow: hidden;
-  position: relative;
-}
-
-.hero__copy::after {
-  content: '';
-  position: absolute;
-  inset: auto -12% -24% auto;
-  width: 220px;
-  height: 220px;
-  background: radial-gradient(circle, rgba(20, 117, 107, 0.18), transparent 70%);
-  pointer-events: none;
+  padding: 24px;
 }
 
 .eyebrow {
@@ -128,22 +111,22 @@ select:focus {
   color: var(--primary-strong);
   font-weight: 700;
   letter-spacing: 0.02em;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .hero h1 {
   margin: 0;
-  font-size: clamp(2.25rem, 4vw, 4.2rem);
-  line-height: 1.02;
-  letter-spacing: -0.05em;
-  max-width: 12ch;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  max-width: 14ch;
 }
 
 .hero p {
-  margin: 16px 0 0;
-  max-width: 60ch;
+  margin: 12px 0 0;
+  max-width: 58ch;
   color: var(--muted);
-  font-size: 1.02rem;
+  font-size: 1rem;
   line-height: 1.7;
 }
 
@@ -163,78 +146,6 @@ select:focus {
   font-weight: 600;
 }
 
-.hero__rings {
-  border-radius: var(--radius-xl);
-  padding: 24px;
-  display: grid;
-  gap: 16px;
-}
-
-.ring-card {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  border-radius: 22px;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.96));
-  border: 1px solid rgba(18, 49, 58, 0.08);
-  padding: 16px;
-}
-
-.ring-card__svg {
-  width: 92px;
-  height: 92px;
-  flex: none;
-  transform: rotate(-90deg);
-}
-
-.ring-card__track,
-.ring-card__progress {
-  fill: none;
-  stroke-width: 10;
-}
-
-.ring-card__track {
-  stroke: #e6edf1;
-}
-
-.ring-card__progress {
-  stroke-linecap: round;
-  transition: stroke-dashoffset 400ms ease;
-}
-
-.ring-card--primary .ring-card__progress {
-  stroke: var(--primary);
-}
-
-.ring-card--success .ring-card__progress {
-  stroke: var(--positive);
-}
-
-.ring-card--danger .ring-card__progress {
-  stroke: var(--negative);
-}
-
-.ring-card__content {
-  display: grid;
-  gap: 6px;
-}
-
-.ring-card__value {
-  font-size: 2rem;
-  font-weight: 800;
-  letter-spacing: -0.05em;
-}
-
-.ring-card__content strong {
-  font-size: 1.02rem;
-}
-
-.ring-card__content p {
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.6;
-}
-
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -244,7 +155,7 @@ select:focus {
 
 .stat-card {
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: 18px;
   display: grid;
   gap: 8px;
 }
@@ -256,7 +167,7 @@ select:focus {
 }
 
 .stat-card__value {
-  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-size: clamp(1.35rem, 2vw, 1.9rem);
   letter-spacing: -0.04em;
 }
 
@@ -287,7 +198,7 @@ select:focus {
 
 .dashboard-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 0.85fr);
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 0.75fr);
   gap: 24px;
 }
 
@@ -299,7 +210,7 @@ select:focus {
 
 .panel {
   border-radius: var(--radius-xl);
-  padding: 24px;
+  padding: 22px;
 }
 
 .panel__header {
@@ -388,7 +299,7 @@ label {
 .filters input,
 .filters select {
   width: auto;
-  min-width: 200px;
+  min-width: 180px;
 }
 
 .transaction-list {
@@ -563,84 +474,6 @@ label {
   gap: 12px;
 }
 
-.bar-chart {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  align-items: end;
-  min-height: 220px;
-  padding-top: 8px;
-}
-
-.bar-chart__item {
-  display: grid;
-  gap: 10px;
-  justify-items: center;
-}
-
-.bar-chart__item span {
-  color: var(--muted);
-  font-weight: 700;
-}
-
-.bar-chart__track {
-  width: 100%;
-  min-height: 180px;
-  border-radius: 18px 18px 12px 12px;
-  background: linear-gradient(180deg, rgba(232, 239, 243, 0.6), rgba(250, 252, 254, 0.3));
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  overflow: hidden;
-  padding: 12px;
-}
-
-.bar-chart__fill {
-  width: 100%;
-  max-width: 82px;
-  border-radius: 14px 14px 10px 10px;
-  transition: height 320ms ease;
-}
-
-.bar-chart__fill--income {
-  background: linear-gradient(180deg, #46b69f, var(--primary));
-}
-
-.bar-chart__fill--expense {
-  background: linear-gradient(180deg, #f3c26d, var(--accent));
-}
-
-.bar-chart__fill--budget {
-  background: linear-gradient(180deg, #8ed0c7, #2f8c80);
-}
-
-.bar-chart__item strong {
-  font-size: 0.92rem;
-}
-
-.insight-list {
-  list-style: none;
-  display: grid;
-  gap: 12px;
-  padding: 0;
-  margin: 0;
-}
-
-.insight-list li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  background: var(--surface-strong);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 14px 16px;
-}
-
-.insight-list strong {
-  text-align: right;
-}
-
 @media (max-width: 1100px) {
   .hero,
   .dashboard-grid {
@@ -654,12 +487,11 @@ label {
 
 @media (max-width: 720px) {
   .app-shell {
-    width: min(100% - 20px, 1300px);
-    padding: 20px 0 32px;
+    width: min(100% - 18px, 1200px);
+    padding: 18px 0 28px;
   }
 
   .hero__copy,
-  .hero__rings,
   .panel {
     padding: 20px;
     border-radius: 24px;
@@ -667,8 +499,7 @@ label {
 
   .stats-grid,
   .field-group--compact,
-  .budget-summary,
-  .bar-chart {
+  .budget-summary {
     grid-template-columns: 1fr;
   }
 
@@ -692,9 +523,5 @@ label {
 
   .transaction-item__heading {
     flex-direction: column;
-  }
-
-  .bar-chart__track {
-    min-height: 140px;
   }
 }

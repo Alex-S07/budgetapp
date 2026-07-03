@@ -75,9 +75,9 @@ const initialFormState = {
   date: todayInputValue(),
 };
 
-const currencyFormatter = new Intl.NumberFormat('en-US', {
+const currencyFormatter = new Intl.NumberFormat('en-IN', {
   style: 'currency',
-  currency: 'USD',
+  currency: 'INR',
   maximumFractionDigits: 0,
 });
 
@@ -107,13 +107,13 @@ function loadTransactions() {
 
 function loadBudget() {
   if (typeof window === 'undefined') {
-    return 5500;
+    return 120000;
   }
 
   const stored = window.localStorage.getItem(STORAGE_KEYS.budget);
-  const parsed = stored ? Number(stored) : 5500;
+  const parsed = stored ? Number(stored) : 120000;
 
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : 5500;
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 120000;
 }
 
 function clamp(value, min, max) {
@@ -131,7 +131,7 @@ function formatDate(value) {
     return value;
   }
 
-  return parsed.toLocaleDateString('en-US', {
+  return parsed.toLocaleDateString('en-IN', {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
@@ -145,7 +145,7 @@ function formatShortDate(value) {
     return value;
   }
 
-  return parsed.toLocaleDateString('en-US', {
+  return parsed.toLocaleDateString('en-IN', {
     month: 'short',
     day: 'numeric',
   });
@@ -163,37 +163,6 @@ function getTotal(transactions, type) {
   return transactions
     .filter((transaction) => transaction.type === type)
     .reduce((sum, transaction) => sum + Number(transaction.amount || 0), 0);
-}
-
-function ProgressRing({ value, label, caption, tone = 'primary' }) {
-  const size = 128;
-  const stroke = 10;
-  const radius = (size - stroke) / 2;
-  const circumference = 2 * Math.PI * radius;
-  const safeValue = clamp(value, 0, 100);
-  const dashOffset = circumference - (safeValue / 100) * circumference;
-
-  return (
-    <div className={`ring-card ring-card--${tone}`}>
-      <svg className="ring-card__svg" viewBox={`0 0 ${size} ${size}`}>
-        <circle className="ring-card__track" cx={size / 2} cy={size / 2} r={radius} />
-        <circle
-          className="ring-card__progress"
-          cx={size / 2}
-          cy={size / 2}
-          r={radius}
-          strokeDasharray={circumference}
-          strokeDashoffset={dashOffset}
-        />
-      </svg>
-
-      <div className="ring-card__content">
-        <span className="ring-card__value">{Math.round(safeValue)}%</span>
-        <strong>{label}</strong>
-        <p>{caption}</p>
-      </div>
-    </div>
-  );
 }
 
 function StatCard({ label, value, detail, tone }) {
@@ -260,7 +229,6 @@ function App() {
   }, [transactions]);
 
   const categoryMax = categoryBreakdown.reduce((max, item) => Math.max(max, item.amount), 1);
-  const healthScore = clamp(Math.round(72 + savingsRate * 0.22 - budgetUsage * 0.18 + (balance >= 0 ? 4 : -14)), 0, 100);
 
   const filteredTransactions = useMemo(() => {
     const search = query.trim().toLowerCase();
@@ -281,17 +249,6 @@ function App() {
         return matchesType && haystack.includes(search);
       });
   }, [filterType, query, transactions]);
-
-  const overviewBars = useMemo(
-    () => [
-      { label: 'Income', value: incomeTotal, tone: 'income' },
-      { label: 'Expenses', value: expenseTotal, tone: 'expense' },
-      { label: 'Budget', value: budget, tone: 'budget' },
-    ],
-    [budget, expenseTotal, incomeTotal],
-  );
-
-  const overviewMax = overviewBars.reduce((max, item) => Math.max(max, item.value), 1);
   const recentTransactions = filteredTransactions.slice(0, 8);
   const availableCategories = categoryOptions[form.type];
 
@@ -345,30 +302,13 @@ function App() {
       <section className="hero">
         <div className="hero__copy">
           <span className="eyebrow">FinTrack Lite</span>
-          <h1>Professional budget tracking with a calm, light interface.</h1>
-          <p>
-            Track income, expenses, and monthly budget goals in one polished dashboard designed for quick daily use.
-          </p>
+          <h1>Simple budget tracking for everyday use.</h1>
+          <p>Track income, expenses, and monthly budget in rupees with a clean Indian-style layout.</p>
           <div className="hero__chips">
-            <span>LocalStorage sync</span>
-            <span>Transaction search</span>
-            <span>Budget insights</span>
+            <span>₹ in Indian format</span>
+            <span>Quick add</span>
+            <span>Saved locally</span>
           </div>
-        </div>
-
-        <div className="hero__rings">
-          <ProgressRing
-            value={healthScore}
-            label="Financial health"
-            caption="A quick signal of how balanced your cash flow is this month."
-            tone="primary"
-          />
-          <ProgressRing
-            value={budgetUsage}
-            label="Budget used"
-            caption={budgetRemaining >= 0 ? `${formatCurrency(budgetRemaining)} still available` : `${formatCurrency(Math.abs(budgetRemaining))} over budget`}
-            tone={budgetRemaining >= 0 ? 'success' : 'danger'}
-          />
         </div>
       </section>
 
@@ -381,7 +321,7 @@ function App() {
 
       <div className="dashboard-grid">
         <div className="dashboard-grid__main">
-          <Panel title="Add transaction" description="Log income or spending in a single form. The entry is saved instantly.">
+          <Panel title="Add transaction" description="Log income or spending in a few fields. The entry is saved instantly.">
             <form className="transaction-form" onSubmit={handleSubmit}>
               <div className="field-group field-group--compact">
                 <label>
@@ -519,7 +459,7 @@ function App() {
         </div>
 
         <aside className="dashboard-grid__side">
-          <Panel title="Budget control" description="Set a monthly target and see how much runway remains.">
+          <Panel title="Budget control" description="Set a monthly target in rupees.">
             <form className="budget-form" onSubmit={updateBudget}>
               <label>
                 Monthly budget
@@ -573,40 +513,6 @@ function App() {
                 </div>
               )}
             </div>
-          </Panel>
-
-          <Panel title="Income vs expense" description="A quick snapshot of cash flow versus the spending target.">
-            <div className="bar-chart" aria-label="Income versus expense overview">
-              {overviewBars.map((item) => (
-                <div key={item.label} className="bar-chart__item">
-                  <span>{item.label}</span>
-                  <div className="bar-chart__track">
-                    <div
-                      className={`bar-chart__fill bar-chart__fill--${item.tone}`}
-                      style={{ height: `${(item.value / overviewMax) * 100}%` }}
-                    />
-                  </div>
-                  <strong>{formatCurrency(item.value)}</strong>
-                </div>
-              ))}
-            </div>
-          </Panel>
-
-          <Panel title="Financial notes" description="A compact view of the current month’s operating picture.">
-            <ul className="insight-list">
-              <li>
-                <span>Net position</span>
-                <strong className={balance >= 0 ? 'is-positive' : 'is-negative'}>{formatCurrency(balance)}</strong>
-              </li>
-              <li>
-                <span>Latest entry</span>
-                <strong>{recentTransactions[0] ? formatShortDate(recentTransactions[0].date) : 'N/A'}</strong>
-              </li>
-              <li>
-                <span>Tracked items</span>
-                <strong>{transactions.length}</strong>
-              </li>
-            </ul>
           </Panel>
         </aside>
       </div>
